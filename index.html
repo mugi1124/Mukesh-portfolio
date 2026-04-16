@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mukesh Kumar M — AI Engineer & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f9fc;
+  --bg3:#eef2f8;
+  --ink:#0a0f1e;
+  --ink2:#3a4259;
+  --ink3:#6b7490;
+  --blue:#1a56db;
+  --blue-light:#e8effd;
+  --blue-mid:#4c7de4;
+  --border:#dde3f0;
+  --sans:'Sora',sans-serif;
+  --serif:'Lora',serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5vw;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.2rem;font-weight:600;
+  color:var(--ink);letter-spacing:-0.01em;
+}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-size:0.82rem;font-weight:500;color:var(--ink3);
+  letter-spacing:0.04em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{
+  padding:0.5rem 1.3rem;background:var(--blue);color:#fff;
+  font-size:0.82rem;font-weight:600;border-radius:6px;
+  letter-spacing:0.02em;transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:#1244b8;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 5vw 4rem;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;width:100%;max-width:1200px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.4rem 1rem;
+  background:var(--blue-light);border-radius:100px;
+  font-size:0.75rem;font-weight:600;color:var(--blue);
+  letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1.5rem;
+}
+.hero-badge::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--blue);animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1.1;letter-spacing:-0.02em;
+  color:var(--ink);margin-bottom:1.2rem;
+}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero-sub{
+  font-size:1rem;color:var(--ink3);max-width:480px;
+  margin-bottom:2.2rem;line-height:1.8;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  padding:0.8rem 1.8rem;background:var(--blue);color:#fff;
+  font-weight:600;font-size:0.88rem;border-radius:8px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(26,86,219,0.25);
+}
+.btn-primary:hover{background:#1244b8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,86,219,0.3)}
+.btn-secondary{
+  padding:0.8rem 1.8rem;background:var(--bg);color:var(--ink);
+  font-weight:600;font-size:0.88rem;border-radius:8px;
+  border:1.5px solid var(--border);
+  transition:border-color .2s,color .2s,transform .15s;
+}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+
+/* Hero right card */
+.hero-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem;
+  box-shadow:0 8px 40px rgba(26,86,219,0.08);
+  position:relative;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(135deg,rgba(26,86,219,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.avatar-ring{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),#6faefe);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.8rem;color:#fff;font-weight:600;
+  margin-bottom:1.2rem;
+}
+.hero-card h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.2rem}
+.hero-card .role{font-size:0.82rem;color:var(--blue);font-weight:500;margin-bottom:1.2rem}
+.info-row{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.5rem}
+.info-item{display:flex;align-items:center;gap:10px;font-size:0.82rem;color:var(--ink2)}
+.info-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;border-top:1px solid var(--border);padding-top:1.2rem}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--blue)}
+.stat-label{font-size:0.68rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.04em}
+
+/* BG decoration */
+.hero-bg-circle{
+  position:absolute;top:-10%;right:-8%;width:500px;height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(26,86,219,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-bg-dots{
+  position:absolute;bottom:5%;left:2%;opacity:0.3;pointer-events:none;
+}
+
+/* ── SECTION SHARED ── */
+section{padding:5.5rem 5vw}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:0.75rem;
+}
+.section-eyebrow::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px}
+.section-title{
+  font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.5rem);
+  line-height:1.15;letter-spacing:-0.015em;color:var(--ink);margin-bottom:1rem;
+}
+.section-sub{font-size:0.95rem;color:var(--ink3);max-width:520px;line-height:1.8}
+
+/* ── ABOUT ── */
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.about-text p{color:var(--ink2);margin-bottom:1rem;font-size:0.95rem;line-height:1.85}
+.about-text p strong{color:var(--blue)}
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.highlight-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem 1.5rem;
+  border-left:3px solid var(--blue);
+  transition:box-shadow .2s;
+}
+.highlight-card:hover{box-shadow:0 4px 20px rgba(26,86,219,0.1)}
+.highlight-card h4{font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:0.3rem}
+.highlight-card p{font-size:0.82rem;color:var(--ink3);line-height:1.6}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:3rem}
+.project-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,86,219,0.12);border-color:rgba(26,86,219,0.3)}
+.project-tag-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.proj-tag{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  padding:0.25rem 0.75rem;border-radius:100px;
+  background:var(--blue-light);color:var(--blue);
+}
+.proj-tag.gray{background:var(--bg3);color:var(--ink3)}
+.project-card h3{
+  font-family:var(--serif);font-size:1.2rem;color:var(--ink);
+  margin-bottom:0.5rem;line-height:1.3;
+}
+.project-card .proj-sub{font-size:0.78rem;color:var(--blue);font-weight:600;margin-bottom:0.75rem}
+.project-card p{font-size:0.88rem;color:var(--ink3);line-height:1.75;flex:1}
+.project-divider{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+.project-tech{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem}
+.tech-pill{
+  font-size:0.7rem;padding:0.2rem 0.65rem;border-radius:4px;
+  border:1px solid var(--border);color:var(--ink3);background:var(--bg2);
+}
+.btn-project{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:0.6rem 1.2rem;background:var(--blue);color:#fff;
+  font-size:0.8rem;font-weight:600;border-radius:7px;
+  transition:background .2s;align-self:flex-start;
+}
+.btn-project:hover{background:#1244b8}
+.btn-project-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:0.6rem 1.2rem;background:transparent;color:var(--blue);
+  font-size:0.8rem;font-weight:600;border-radius:7px;
+  border:1.5px solid var(--border);
+  transition:border-color .2s;align-self:flex-start;
+}
+.btn-project-ghost:hover{border-color:var(--blue)}
+.project-actions{display:flex;gap:0.75rem;flex-wrap:wrap}
+
+/* ── SKILLS ── */
+.skills{background:var(--bg2)}
+.skills-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.skill-group{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;
+}
+.skill-group-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;margin-bottom:1rem;
+}
+.skill-group h4{font-size:0.9rem;font-weight:600;color:var(--ink);margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.skill-pill{
+  font-size:0.75rem;padding:0.3rem 0.8rem;
+  border-radius:100px;background:var(--bg3);color:var(--ink2);
+  border:1px solid var(--border);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.skill-pill:hover{background:var(--blue-light);color:var(--blue);border-color:rgba(26,86,219,0.3)}
+.skill-pill.featured{background:var(--blue-light);color:var(--blue);border-color:rgba(26,86,219,0.3);font-weight:600}
+
+/* ── CONTACT ── */
+.contact{
+  background:var(--ink);
+  color:#fff;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,86,219,0.3) 0%,transparent 65%);
+  pointer-events:none;
+}
+.contact-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.contact .section-eyebrow{color:#6faefe}
+.contact .section-eyebrow::before{background:#6faefe}
+.contact .section-title{color:#fff;margin-bottom:1rem}
+.contact p{color:rgba(255,255,255,0.6);margin-bottom:2.5rem;font-size:0.95rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.contact-email{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.9rem 2rem;
+  background:var(--blue);color:#fff;
+  font-weight:600;font-size:0.9rem;border-radius:10px;
+  box-shadow:0 4px 20px rgba(26,86,219,0.4);
+  transition:background .2s,transform .15s;
+}
+.contact-email:hover{background:#1244b8;transform:translateY(-2px)}
+.contact-link-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.9rem 2rem;
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.75);
+  font-weight:500;font-size:0.9rem;border-radius:10px;
+  transition:border-color .2s,color .2s;
+}
+.contact-link-ghost:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+.contact-note{font-size:0.78rem;color:rgba(255,255,255,0.35);letter-spacing:0.03em}
+
+/* ── FOOTER ── */
+footer{
+  background:#050912;
+  padding:1.5rem 5vw;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.78rem;color:rgba(255,255,255,0.3);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+footer span{color:var(--blue)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{animation:fadeUp .6s ease both 0s}
+.hero h1{animation:fadeUp .7s ease both .1s}
+.hero-sub{animation:fadeUp .7s ease both .22s}
+.hero-actions{animation:fadeUp .7s ease both .34s}
+.hero-card{animation:fadeUp .8s ease both .2s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .about-grid{grid-template-columns:1fr}
+  nav{padding:1rem 4vw}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  section{padding:4rem 5vw}
+  .hero{padding:6rem 5vw 3rem}
+  .hero-actions{flex-direction:column}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mukesh<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Contact Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <!-- Background dot grid -->
+  <svg class="hero-bg-dots" width="180" height="180" viewBox="0 0 180 180">
+    <defs><pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1a56db"/></pattern></defs>
+    <rect width="180" height="180" fill="url(#dots)"/>
+  </svg>
+
+  <div class="hero-grid">
+    <!-- Left -->
+    <div>
+      <div class="hero-badge">Final Year B.Tech IT Student</div>
+      <h1>Aspiring <em>AI Engineer</em><br>& UI/UX Developer</h1>
+      <p class="hero-sub">Hi, I'm <strong>Mukesh Kumar M</strong> — I build intelligent, human-centered products that sit at the intersection of AI, design, and software engineering.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View My Projects →</a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- Right card -->
+    <div class="hero-card">
+      <div class="avatar-ring">M</div>
+      <h3>Mukesh Kumar M</h3>
+      <div class="role">AI Engineer · UI/UX · Full Stack</div>
+      <div class="info-row">
+        <div class="info-item"><span class="info-dot"></span>B.Tech Information Technology</div>
+        <div class="info-item"><span class="info-dot"></span>Chennai, Tamil Nadu, India</div>
+        <div class="info-item"><span class="info-dot"></span>Open to Internships &amp; Full-time</div>
+        <div class="info-item"><span class="info-dot"></span>mukesh@email.com</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">AI Apps</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years Coding</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">About Me</div>
+    <h2 class="section-title">Building things that<br>actually matter</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a final-year <strong>B.Tech Information Technology</strong> student with a deep passion for building real-world products at the crossroads of AI and user experience. I believe the best software is both technically powerful and a joy to use.</p>
+        <p>My journey started with curiosity — tinkering with Python scripts, then discovering how AI could transform the way people work. That curiosity evolved into a drive to design <strong>intelligent, accessible, and beautiful</strong> digital products.</p>
+        <p>I thrive in fast-moving environments where I can learn quickly, contribute meaningfully, and ship products that solve real problems. Whether it's training an NLP model, designing a user flow in Figma, or building a full-stack web app — I bring the same care and attention to every layer of the stack.</p>
+        <p>Currently seeking internship and full-time opportunities in <strong>AI engineering, UI/UX design</strong>, and software development.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <h4>🤖 AI & Machine Learning</h4>
+          <p>Fascinated by NLP, LLMs, and applied AI. I love taking complex ML concepts and turning them into products people use.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>🎨 UI/UX Design</h4>
+          <p>I design with empathy. User research, wireframing, and prototyping in Figma are core to how I approach every product.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>💻 Full Stack Development</h4>
+          <p>From Flask backends to React frontends — I can bring a product from idea to deployed application end-to-end.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>📚 Lifelong Learner</h4>
+          <p>Currently exploring LLM fine-tuning, vector databases, and advanced prompt engineering for production AI systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow">Projects</div>
+    <h2 class="section-title">Things I've built</h2>
+    <p class="section-sub">Real-world projects combining AI, design, and software engineering — each solving a genuine problem.</p>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: HireMate -->
+      <div class="project-card">
+        <div class="project-tag-row">
+          <span class="proj-tag">AI · NLP</span>
+          <span class="proj-tag">Featured</span>
+        </div>
+        <h3>HireMate — Resume Optimization System</h3>
+        <div class="proj-sub">AI-powered resume analysis and optimization</div>
+        <p>Job seekers struggle to tailor resumes for each role. HireMate uses NLP to analyze resumes against job descriptions, identify skill gaps, and suggest targeted improvements — boosting ATS compatibility and interview rates.</p>
+        <hr class="project-divider"/>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">NLP</span>
+          <span class="tech-pill">Flask</span>
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">spaCy</span>
+          <span class="tech-pill">OpenAI API</span>
+        </div>
+        <div class="project-actions">
+          <a href="#" class="btn-project">View Project →</a>
+          <a href="#" class="btn-project-ghost">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 2: AI Chatbot -->
+      <div class="project-card">
+        <div class="project-tag-row">
+          <span class="proj-tag">AI · LLM</span>
+          <span class="proj-tag gray">Web App</span>
+        </div>
+        <h3>SmartAssist — AI Customer Support Bot</h3>
+        <div class="proj-sub">LLM-powered contextual chatbot</div>
+        <p>Built a RAG-based chatbot that retrieves context from a knowledge base and generates accurate, grounded responses. Reduces support ticket volume by answering FAQs intelligently and escalating edge cases.</p>
+        <hr class="project-divider"/>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">LangChain</span>
+          <span class="tech-pill">Pinecone</span>
+          <span class="tech-pill">FastAPI</span>
+          <span class="tech-pill">React</span>
+        </div>
+        <div class="project-actions">
+          <a href="#" class="btn-project">View Project →</a>
+          <a href="#" class="btn-project-ghost">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 3: UX Case Study -->
+      <div class="project-card">
+        <div class="project-tag-row">
+          <span class="proj-tag">UI/UX Design</span>
+          <span class="proj-tag gray">Case Study</span>
+        </div>
+        <h3>MediTrack — Healthcare App Redesign</h3>
+        <div class="proj-sub">UX research & UI overhaul</div>
+        <p>Conducted user interviews and usability testing on an existing healthcare app. Identified critical pain points, redesigned the appointment booking flow, and delivered a high-fidelity Figma prototype with 40% fewer taps to complete a booking.</p>
+        <hr class="project-divider"/>
+        <div class="project-tech">
+          <span class="tech-pill">Figma</span>
+          <span class="tech-pill">User Research</span>
+          <span class="tech-pill">Prototyping</span>
+          <span class="tech-pill">Usability Testing</span>
+        </div>
+        <div class="project-actions">
+          <a href="#" class="btn-project">View Case Study →</a>
+          <a href="#" class="btn-project-ghost">Figma</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow">Skills & Tools</div>
+    <h2 class="section-title">My technical toolkit</h2>
+    <p class="section-sub">A cross-disciplinary skill set spanning AI, design, and full-stack development.</p>
+
+    <div class="skills-layout">
+      <div class="skill-group">
+        <div class="skill-group-icon">🤖</div>
+        <h4>AI & Machine Learning</h4>
+        <div class="skill-tags">
+          <span class="skill-pill featured">Python</span>
+          <span class="skill-pill featured">NLP</span>
+          <span class="skill-pill featured">LLMs</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">scikit-learn</span>
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">Prompt Engineering</span>
+          <span class="skill-pill">RAG</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">🎨</div>
+        <h4>UI/UX Design</h4>
+        <div class="skill-tags">
+          <span class="skill-pill featured">Figma</span>
+          <span class="skill-pill featured">Prototyping</span>
+          <span class="skill-pill featured">User Research</span>
+          <span class="skill-pill">Wireframing</span>
+          <span class="skill-pill">Usability Testing</span>
+          <span class="skill-pill">Design Systems</span>
+          <span class="skill-pill">User Interviews</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">💻</div>
+        <h4>Web Development</h4>
+        <div class="skill-tags">
+          <span class="skill-pill featured">React</span>
+          <span class="skill-pill featured">Flask</span>
+          <span class="skill-pill">FastAPI</span>
+          <span class="skill-pill">HTML/CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">🛠️</div>
+        <h4>Tools & Platforms</h4>
+        <div class="skill-tags">
+          <span class="skill-pill">Git & GitHub</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">Postman</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">MongoDB</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Vercel</span>
+          <span class="skill-pill">Notion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title">Let's build something together</h2>
+    <p>I'm actively looking for internship and full-time opportunities in AI engineering, UI/UX design, and software development. If you're working on something exciting, I'd love to chat.</p>
+    <div class="contact-links">
+      <a href="mailto:mukesh@email.com" class="contact-email">✉ mukesh@email.com</a>
+      <a href="#" class="contact-link-ghost">LinkedIn</a>
+      <a href="#" class="contact-link-ghost">GitHub</a>
+    </div>
+    <p class="contact-note">Based in Chennai, India · Open to remote and on-site opportunities</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <span>Mukesh Kumar M</span></div>
+  <div>AI Engineer · UI/UX · Developer · <span>Open to Opportunities</span></div>
+</footer>
+
+</body>
+</html>
